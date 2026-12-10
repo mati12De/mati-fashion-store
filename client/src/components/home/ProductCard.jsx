@@ -9,15 +9,27 @@ export default function ProductCard({
   onSizeSelect,
   onAddToBag,
 }) {
+  // Support both images[] and image
+  const productImage = product.images?.[0] || product.image;
+
   return (
     <article className="product-card">
       <div className="product-image">
-        <img src={product.image} alt={product.name} />
+        {productImage ? (
+          <img src={product.images?.[0] || product.image} alt={product.name} />
+        ) : (
+          <div className="product-image-placeholder">Image coming soon</div>
+        )}
 
         {product.tag && <span className="product-tag">{product.tag}</span>}
 
-        <button className="quick-add-button" type="button" onClick={onToggle}>
-          {isActive ? "Close" : "Quick Add +"}
+        <button
+          className="quick-add-button"
+          type="button"
+          onClick={onToggle}
+          aria-expanded={isActive}
+        >
+          {isActive ? "Close −" : "Quick Add +"}
         </button>
       </div>
 
@@ -55,6 +67,7 @@ export default function ProductCard({
             type="button"
             className="add-to-bag-button"
             onClick={onAddToBag}
+            disabled={!selectedSize}
           >
             Add to Bag
           </button>
@@ -66,7 +79,9 @@ export default function ProductCard({
       )}
 
       {isAdded && (
-        <p className="added-message">Successfully added to your bag.</p>
+        <p className="added-message" role="status">
+          Successfully added to your bag.
+        </p>
       )}
     </article>
   );

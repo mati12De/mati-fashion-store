@@ -10,6 +10,10 @@ import CategoryGrid from "@/components/home/CategoryGrid";
 import { products } from "@/data/products";
 import ProductSection from "@/components/home/ProductSection";
 import { useCart } from "@/components/cart/CartProvider";
+import Philosophy from "@/components/home/Philosophy";
+import FittingRoom from "@/components/home/FittingRoom";
+import Footer from "@/components/layout/Footer";
+
 const sizes = ["S", "M", "L", "XL"];
 
 export default function Home() {
@@ -64,6 +68,7 @@ export default function Home() {
         handleAddToBag={handleAddToBag}
       />
       {/* PHILOSOPHY */}
+
       <section className="philosophy-section" id="philosophy">
         <div className="philosophy-image">
           <div className="philosophy-image-content">

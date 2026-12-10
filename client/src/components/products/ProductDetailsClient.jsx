@@ -5,6 +5,7 @@ import { useCart } from "@/components/cart/CartProvider";
 import Header from "@/components/layout/Header";
 import SizeGuide from "./SizeGuide";
 import ProductGallery from "./ProductGallery";
+import ProductInformation from "./ProductInformation";
 const sizes = ["S", "M", "L", "XL"];
 
 export default function ProductDetailsClient({ product }) {
@@ -91,6 +92,7 @@ export default function ProductDetailsClient({ product }) {
       {isSizeGuideOpen && (
         <SizeGuide onClose={() => setIsSizeGuideOpen(false)} />
       )}
+      <ProductInformation product={product} />
     </main>
   );
 }
