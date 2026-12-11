@@ -2325,3 +2325,74 @@ img {
   color: var(--text-secondary);
   font-size: 13px;
 }
+
+/* MATI Product Search */
+
+.search-panel {
+  position: absolute;
+  top: 100%;
+  right: 5.5%;
+  width: min(480px, 89%);
+  padding: 20px;
+  background: #17171a;
+  border: 1px solid var(--border);
+  z-index: 110;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 16px;
+  color: #e4e4e7;
+  background: #0e0e10;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+.search-input:focus {
+  border-color: var(--primary);
+}
+
+.search-results {
+  margin-top: 12px;
+}
+
+.search-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 8px;
+  color: #e4e4e7;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  transition: background 0.2s ease;
+}
+
+.search-result:hover {
+  background: #222226;
+}
+
+.search-result span:last-child {
+  color: #a1a1aa;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.search-empty {
+  padding: 18px 8px;
+  color: #a1a1aa;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .search-panel {
+    left: 5.5%;
+    right: auto;
+    width: 89%;
+    padding: 14px;
+  }
+}
