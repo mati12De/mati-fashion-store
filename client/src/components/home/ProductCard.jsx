@@ -1,3 +1,7 @@
+"use client";
+
+import { useWishlist } from "@/components/wishlist/WishlistProvider";
+
 const sizes = ["S", "M", "L", "XL"];
 
 export default function ProductCard({
@@ -9,20 +13,42 @@ export default function ProductCard({
   onSizeSelect,
   onAddToBag,
 }) {
-  // Support both images[] and image
+  const { toggleWishlist, isInWishlist } = useWishlist();
+
   const productImage = product.images?.[0] || product.image;
+  const isFavorite = isInWishlist(product.id);
+
+  function handleWishlistClick() {
+    toggleWishlist(product);
+  }
 
   return (
     <article className="product-card">
       <div className="product-image">
         {productImage ? (
-          <img src={product.images?.[0] || product.image} alt={product.name} />
+          <img src={productImage} alt={product.name} />
         ) : (
           <div className="product-image-placeholder">Image coming soon</div>
         )}
 
         {product.tag && <span className="product-tag">{product.tag}</span>}
 
+        {/* Wishlist Heart Button */}
+        <button
+          className={`wishlist-heart ${isFavorite ? "is-favorite" : ""}`}
+          type="button"
+          onClick={handleWishlistClick}
+          aria-label={
+            isFavorite
+              ? `Remove ${product.name} from wishlist`
+              : `Add ${product.name} to wishlist`
+          }
+          aria-pressed={isFavorite}
+        >
+          {isFavorite ? "♥" : "♡"}
+        </button>
+
+        {/* Quick Add Button */}
         <button
           className="quick-add-button"
           type="button"

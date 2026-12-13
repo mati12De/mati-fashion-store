@@ -2396,3 +2396,436 @@ img {
     padding: 14px;
   }
 }
+
+/* MATI Search Product Results */
+
+.search-results {
+  margin-top: 14px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.search-result {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 8px;
+  color: #e4e4e7;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+
+.search-result:hover {
+  background: #222226;
+}
+
+.search-result-image {
+  position: relative;
+  flex-shrink: 0;
+  width: 58px;
+  height: 68px;
+  overflow: hidden;
+  background: #222226;
+  border-radius: 6px;
+}
+
+.search-result-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.search-result-name {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.search-result-category {
+  color: #a1a1aa;
+  font-size: 11px;
+}
+
+.search-result-price {
+  color: #e8743b;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.search-empty {
+  padding: 18px 8px;
+  color: #a1a1aa;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .search-result {
+    gap: 10px;
+    padding: 11px 5px;
+  }
+
+  .search-result-image {
+    width: 50px;
+    height: 60px;
+  }
+
+  .search-result-name {
+    font-size: 12px;
+  }
+
+  .search-result-price {
+    font-size: 11px;
+  }
+}
+
+/* MATI Search Input and Clear Button */
+
+.search-input-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.search-input-wrapper .search-input {
+  width: 100%;
+  padding-right: 45px;
+  box-sizing: border-box;
+}
+
+.search-input-wrapper .search-clear {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+
+  color: #a1a1aa;
+  background: transparent;
+  border: none;
+
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.search-input-wrapper .search-clear:hover {
+  color: var(--primary);
+}
+.search-highlight {
+  color: var(--primary);
+  background: transparent;
+  font-weight: 700;
+}
+
+.search-results .search-result.search-result-active {
+  background: #35353b !important;
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+.search-results .search-result.search-result-active .search-result-name {
+  color: #ffffff;
+}
+
+/* MATI Wishlist Heart Button */
+
+.product-image {
+  position: relative;
+}
+
+.wishlist-heart {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  padding: 0;
+
+  color: #ffffff;
+  background: rgba(14, 14, 16, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+
+  font-size: 22px;
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.wishlist-heart:hover {
+  color: var(--primary);
+  transform: scale(1.08);
+}
+
+.wishlist-heart.is-favorite {
+  color: var(--primary);
+  background: #17171a;
+  border-color: var(--primary);
+}
+
+.wishlist-heart:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.wishlist-page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 80px 5%;
+  min-height: 70vh;
+}
+
+.wishlist-header {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.wishlist-eyebrow {
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+.wishlist-header h1 {
+  font-family: "Sora", sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  margin-bottom: 12px;
+}
+
+.wishlist-header > p:not(.wishlist-eyebrow) {
+  color: #999;
+  margin-bottom: 14px;
+}
+
+.wishlist-header > span {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.wishlist-empty {
+  text-align: center;
+  padding: 80px 20px;
+  border: 1px solid #29292d;
+}
+
+.wishlist-empty h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.wishlist-empty p {
+  color: #999;
+  margin-bottom: 28px;
+}
+
+.wishlist-shop-button {
+  display: inline-block;
+  padding: 13px 25px;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.wishlist-remove-button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  background: transparent;
+  color: #aaa;
+  border: 1px solid #353539;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.wishlist-remove-button:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.wishlist-loading {
+  text-align: center;
+  color: #999;
+  padding: 80px 0;
+}
+
+@media (max-width: 768px) {
+  .wishlist-page {
+    padding: 55px 5%;
+  }
+
+  .wishlist-header {
+    margin-bottom: 35px;
+  }
+}
+/* WISHLIST BACK BUTTON */
+
+/* WISHLIST BACK BUTTON */
+
+.wishlist-back-button {
+  display: block !important;
+  width: fit-content;
+  margin-bottom: 35px;
+  padding: 12px 20px;
+
+  color: #ffffff !important;
+  background-color: #17171a;
+
+  border: 2px solid #e8743b;
+  border-radius: 8px;
+
+  text-decoration: none !important;
+  font-size: 14px;
+
+  position: relative;
+  z-index: 9999;
+}
+
+.wishlist-back-button:hover {
+  color: #e8743b !important;
+  border-color: #e8743b;
+}
+/* HEADER WISHLIST LINK */
+
+.wishlist-header-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.wishlist-header-link span {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.wishlist-header-link:hover {
+  color: var(--primary);
+}
+/* WISHLIST PAGE */
+
+.wishlist-page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 80px 5%;
+  min-height: 70vh;
+}
+
+.wishlist-header {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.wishlist-eyebrow {
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+.wishlist-header h1 {
+  font-family: "Sora", sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  margin-bottom: 12px;
+}
+
+.wishlist-header > p:not(.wishlist-eyebrow) {
+  color: #999;
+  margin-bottom: 14px;
+}
+
+.wishlist-header > span {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.wishlist-empty {
+  text-align: center;
+  padding: 80px 20px;
+  border: 1px solid #29292d;
+}
+
+.wishlist-empty h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.wishlist-empty p {
+  color: #999;
+  margin-bottom: 28px;
+}
+
+.wishlist-shop-button {
+  display: inline-block;
+  padding: 13px 25px;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.wishlist-remove-button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  background: transparent;
+  color: #aaa;
+  border: 1px solid #353539;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.wishlist-remove-button:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.wishlist-loading {
+  text-align: center;
+  color: #999;
+  padding: 80px 0;
+}
+
+@media (max-width: 768px) {
+  .wishlist-page {
+    padding: 55px 5%;
+  }
+
+  .wishlist-header {
+    margin-bottom: 35px;
+  }
+}
