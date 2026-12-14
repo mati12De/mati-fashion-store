@@ -17,12 +17,6 @@ export default function WishlistPage() {
 
   return (
     <main className="wishlist-page">
-      {/* Return Home button */}
-      {/* Return Home button */}
-      <Link href="/" className="wishlist-back-button">
-        ← Return Home
-      </Link>
-
       <div className="wishlist-header">
         <p className="wishlist-eyebrow">YOUR COLLECTION</p>
         <h1>My Wishlist</h1>
@@ -31,14 +25,28 @@ export default function WishlistPage() {
       </div>
 
       {items.length === 0 ? (
-        <div className="wishlist-empty">
-          <h2>Your wishlist is empty</h2>
-          <p>Save the pieces you love and find them here later.</p>
+        <section className="wishlist-empty">
+          <div className="wishlist-empty-icon">♡</div>
 
-          <Link href="/collections/all" className="wishlist-shop-button">
-            Explore Collection
-          </Link>
-        </div>
+          <span className="wishlist-eyebrow">YOUR NEXT FAVORITE PIECE</span>
+
+          <h2>Nothing saved. Yet.</h2>
+
+          <p>
+            Great style starts with the pieces you love. Explore MATI and save
+            your favorites here.
+          </p>
+
+          <div className="wishlist-empty-actions">
+            <Link href="/collections/all" className="wishlist-discover-button">
+              Discover the Collection →
+            </Link>
+
+            <Link href="/" className="wishlist-secondary-link">
+              Return to Home
+            </Link>
+          </div>
+        </section>
       ) : (
         <div className="product-grid wishlist-grid">
           {items.map((product) => {

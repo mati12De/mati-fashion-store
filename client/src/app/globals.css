@@ -2690,29 +2690,6 @@ img {
 
 /* WISHLIST BACK BUTTON */
 
-.wishlist-back-button {
-  display: block !important;
-  width: fit-content;
-  margin-bottom: 35px;
-  padding: 12px 20px;
-
-  color: #ffffff !important;
-  background-color: #17171a;
-
-  border: 2px solid #e8743b;
-  border-radius: 8px;
-
-  text-decoration: none !important;
-  font-size: 14px;
-
-  position: relative;
-  z-index: 9999;
-}
-
-.wishlist-back-button:hover {
-  color: #e8743b !important;
-  border-color: #e8743b;
-}
 /* HEADER WISHLIST LINK */
 
 .wishlist-header-link {
@@ -2828,4 +2805,61 @@ img {
   .wishlist-header {
     margin-bottom: 35px;
   }
+}
+/* MATI PREMIUM WISHLIST EMPTY STATE */
+
+/* WISHLIST EMPTY STATE */
+
+.wishlist-empty {
+  max-width: 680px;
+  margin: 30px auto;
+  padding: 75px 25px;
+  text-align: center;
+  border: 1px solid #29292d;
+  background: #121214;
+}
+
+.wishlist-empty-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.wishlist-discover-button {
+  display: inline-block;
+  padding: 15px 28px;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 13px;
+  transition: 0.25s ease;
+}
+
+.wishlist-discover-button:hover {
+  background: #cf6030;
+  transform: translateY(-2px);
+}
+
+.wishlist-secondary-link {
+  display: inline-block;
+  margin-top: 0;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.wishlist-secondary-link:hover {
+  color: var(--primary);
+}
+/* WISHLIST EMPTY STATE BUTTON LAYOUT */
+
+.wishlist-empty-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: 30px;
 }
