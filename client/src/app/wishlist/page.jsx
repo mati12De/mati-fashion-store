@@ -1,11 +1,44 @@
 "use client";
 
-import Image from "next/image";
+import { useState } from "react";
+
 import Link from "next/link";
 import { useWishlist } from "@/components/wishlist/WishlistProvider";
+import { useCart } from "@/components/cart/CartProvider";
+
+const sizes = ["S", "M", "L", "XL"];
 
 export default function WishlistPage() {
   const { items, removeFromWishlist, hasHydrated } = useWishlist();
+  const { addToCart } = useCart();
+
+  const [selectedSizes, setSelectedSizes] = useState({});
+  const [addedProducts, setAddedProducts] = useState({});
+
+  function handleSizeSelect(productId, size) {
+    setSelectedSizes((previous) => ({
+      ...previous,
+      [productId]: size,
+    }));
+
+    setAddedProducts((previous) => ({
+      ...previous,
+      [productId]: false,
+    }));
+  }
+
+  function handleAddToBag(product) {
+    const selectedSize = selectedSizes[product.id];
+
+    if (!selectedSize) return;
+
+    addToCart(product, selectedSize);
+
+    setAddedProducts((previous) => ({
+      ...previous,
+      [product.id]: true,
+    }));
+  }
 
   if (!hasHydrated) {
     return (
@@ -41,16 +74,13 @@ export default function WishlistPage() {
             <Link href="/collections/all" className="wishlist-discover-button">
               Discover the Collection →
             </Link>
-
-            <Link href="/" className="wishlist-secondary-link">
-              Return to Home
-            </Link>
           </div>
         </section>
       ) : (
         <div className="product-grid wishlist-grid">
           {items.map((product) => {
             const imageSrc = product.images?.[0] || product.image;
+            const selectedSize = selectedSizes[product.id];
 
             return (
               <article className="product-card wishlist-card" key={product.id}>
@@ -59,22 +89,18 @@ export default function WishlistPage() {
                   className="collection-product-link"
                 >
                   <div className="product-image">
-                    {imageSrc && (
-                      <Image
-                        src={imageSrc}
-                        alt={product.name}
-                        fill
-                        sizes="(max-width: 768px) 50vw, 25vw"
-                        style={{ objectFit: "cover" }}
-                        unoptimized
-                      />
+                    {imageSrc ? (
+                      <img src={imageSrc} alt={product.name} />
+                    ) : (
+                      <div className="product-image-placeholder">
+                        Image coming soon
+                      </div>
                     )}
 
                     {product.tag && (
                       <span className="product-tag">{product.tag}</span>
                     )}
                   </div>
-
                   <div className="product-info">
                     <div>
                       <p className="product-category">{product.category}</p>
@@ -86,6 +112,49 @@ export default function WishlistPage() {
                     </span>
                   </div>
                 </Link>
+
+                <div className="wishlist-size-section">
+                  <p className="wishlist-size-label">Select your size</p>
+
+                  <div className="wishlist-size-options">
+                    {sizes.map((size) => (
+                      <button
+                        key={size}
+                        type="button"
+                        className={`wishlist-size-option ${
+                          selectedSize === size ? "selected" : ""
+                        }`}
+                        onClick={() => handleSizeSelect(product.id, size)}
+                        aria-pressed={selectedSize === size}
+                      >
+                        {size}
+                      </button>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    className="wishlist-add-button"
+                    onClick={() => handleAddToBag(product)}
+                    disabled={!selectedSize}
+                  >
+                    {addedProducts[product.id]
+                      ? "Added to Bag ✓"
+                      : "Add to Bag"}
+                  </button>
+
+                  {!selectedSize && (
+                    <p className="wishlist-size-message">
+                      Please select a size first.
+                    </p>
+                  )}
+
+                  {addedProducts[product.id] && (
+                    <p className="wishlist-success-message" role="status">
+                      Successfully added to your shopping bag.
+                    </p>
+                  )}
+                </div>
 
                 <button
                   type="button"

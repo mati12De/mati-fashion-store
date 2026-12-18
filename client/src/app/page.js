@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 
-import Header from "@/components/layout/Header";
 import Hero from "@/components/home/Hero";
 import CategoryGrid from "@/components/home/CategoryGrid";
 
@@ -17,7 +16,7 @@ import Footer from "@/components/layout/Footer";
 const sizes = ["S", "M", "L", "XL"];
 
 export default function Home() {
-  const { cartCount, addToCart } = useCart();
+  const { addToCart } = useCart();
   const [activeProduct, setActiveProduct] = useState(null);
   const [selectedSizes, setSelectedSizes] = useState({});
   const [addedProduct, setAddedProduct] = useState(null);
@@ -48,9 +47,6 @@ export default function Home() {
   }
   return (
     <main>
-      {/* HEADER */}
-      <Header cartCount={cartCount} />
-
       {/* HERO */}
       <Hero />
 

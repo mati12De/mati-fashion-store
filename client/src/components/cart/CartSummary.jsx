@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function CartSummary({ subtotal }) {
   return (
     <aside className="cart-summary">
@@ -18,9 +20,9 @@ export default function CartSummary({ subtotal }) {
         <strong>ETB {subtotal.toLocaleString("en-US")}</strong>
       </div>
 
-      <button type="button" className="checkout-button">
+      <Link href="/checkout" className="checkout-button">
         Continue to Checkout
-      </button>
+      </Link>
 
       <p>Shipping and delivery details will be confirmed at checkout.</p>
     </aside>

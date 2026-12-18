@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { useCart } from "@/components/cart/CartProvider";
-import Header from "@/components/layout/Header";
+
 import SizeGuide from "./SizeGuide";
 import ProductGallery from "./ProductGallery";
 import ProductInformation from "./ProductInformation";
 const sizes = ["S", "M", "L", "XL"];
 
 export default function ProductDetailsClient({ product }) {
-  const { cartCount, addToCart } = useCart();
+  const { addToCart } = useCart();
 
   const [selectedSize, setSelectedSize] = useState("");
   const [message, setMessage] = useState("");
@@ -27,8 +27,6 @@ export default function ProductDetailsClient({ product }) {
 
   return (
     <main className="product-page">
-      <Header cartCount={cartCount} />
-
       <div className="product-details">
         <ProductGallery
           images={product.images || [product.image]}

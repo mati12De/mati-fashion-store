@@ -5,16 +5,13 @@ import Link from "next/link";
 import { useCart } from "@/components/cart/CartProvider";
 import CartItem from "@/components/cart/CartItem";
 import CartSummary from "@/components/cart/CartSummary";
-import Header from "@/components/layout/Header";
 
 export default function CartPage() {
-  const { items, subtotal, cartCount, updateQuantity, removeFromCart } =
+  const { items, subtotal,  updateQuantity, removeFromCart } =
     useCart();
 
   return (
     <main className="cart-page">
-      <Header cartCount={cartCount} />
-
       <div className="cart-heading">
         <span className="section-label">YOUR SELECTION</span>
         <h1>Shopping Bag</h1>

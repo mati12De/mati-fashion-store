@@ -2863,3 +2863,684 @@ img {
   gap: 18px;
   margin-top: 30px;
 }
+/* WISHLIST SIZE SELECTOR */
+
+/* MATI WISHLIST SIZE SELECTOR */
+
+.wishlist-size-section {
+  display: block;
+  margin: 20px 0;
+}
+
+.wishlist-size-label {
+  display: block;
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.wishlist-size-options {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.wishlist-size-option {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #fff;
+  background: #17171a;
+  border: 1px solid #353539;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.wishlist-size-option:hover,
+.wishlist-size-option.selected {
+  color: #e8743b;
+  border: 1px solid #e8743b;
+  background: #211914;
+}
+.wishlist-add-button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  color: #fff;
+  background: #e8743b;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.wishlist-add-button:hover:not(:disabled) {
+  background: #cf6030;
+}
+
+.wishlist-add-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* Wishlist card layout */
+.wishlist-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.wishlist-card .collection-product-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.wishlist-card .product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.wishlist-card:hover .product-image img {
+  transform: scale(1.04);
+}
+
+.wishlist-card .product-info {
+  padding: 20px;
+}
+
+.wishlist-size-section {
+  padding: 0 20px;
+  margin: 0 0 16px;
+}
+
+.wishlist-card .wishlist-remove-button {
+  margin: auto 20px 20px;
+}
+/* MATI WISHLIST GRID */
+
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 320px));
+  justify-content: center;
+  align-items: stretch;
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.wishlist-card {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+@media (max-width: 768px) {
+  .wishlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wishlist-grid {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+  }
+}
+
+/* =====================================
+   MATI CHECKOUT PAGE
+===================================== */
+
+.checkout-page {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 80vh;
+  margin: 0 auto;
+  padding: 70px 6%;
+}
+
+.checkout-heading {
+  margin-bottom: 45px;
+}
+
+.checkout-heading h1 {
+  font-family: "Sora", sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 15px 0;
+}
+
+.checkout-heading p {
+  color: #999;
+  font-size: 14px;
+}
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.9fr);
+  gap: 50px;
+  align-items: start;
+}
+
+.checkout-form-section h2,
+.checkout-order-summary h2 {
+  font-family: "Sora", sans-serif;
+  font-size: 21px;
+  margin-bottom: 25px;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkout-form label {
+  display: block;
+  color: #ddd;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  display: block;
+  width: 100%;
+  padding: 14px 15px;
+  color: #fff;
+  background: #17171a;
+  border: 1px solid #353539;
+  border-radius: 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.checkout-form input:focus,
+.checkout-form textarea:focus {
+  border-color: var(--primary);
+}
+
+.checkout-form input::placeholder,
+.checkout-form textarea::placeholder {
+  color: #777;
+}
+
+.checkout-form textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.checkout-form h2 {
+  margin-top: 35px;
+  margin-bottom: 10px;
+}
+
+.checkout-form .checkout-button {
+  display: block;
+  width: 100%;
+  margin-top: 25px;
+  padding: 17px;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.checkout-form .checkout-button:hover {
+  background: #cf6030;
+}
+
+/* ORDER SUMMARY */
+
+.checkout-order-summary {
+  padding: 30px;
+  background: #17171a;
+  border: 1px solid #303036;
+  border-radius: 10px;
+}
+
+.checkout-order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid #303036;
+}
+
+.checkout-order-item strong {
+  font-size: 13px;
+}
+
+.checkout-order-item p {
+  margin-top: 8px;
+  color: #999;
+  font-size: 12px;
+}
+
+.checkout-order-item > strong {
+  white-space: nowrap;
+}
+
+.checkout-order-summary .summary-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 25px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.checkout-order-summary > p {
+  margin-top: 20px;
+  color: #999;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* EMPTY CHECKOUT */
+
+.checkout-empty {
+  max-width: 600px;
+  margin: 80px auto;
+  padding: 50px 25px;
+  text-align: center;
+  border: 1px solid #303036;
+}
+
+.checkout-empty h1 {
+  font-family: "Sora", sans-serif;
+  margin-bottom: 15px;
+}
+
+.checkout-empty p {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+.checkout-empty a {
+  display: inline-block;
+  padding: 14px 25px;
+  color: white;
+  background: var(--primary);
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+  .checkout-page {
+    padding: 45px 5%;
+  }
+
+  .checkout-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .checkout-order-summary {
+    padding: 22px;
+  }
+}
+
+.checkout-error {
+  color: #ff7777;
+  font-size: 12px;
+  margin: 6px 0 12px;
+}
+
+.checkout-success {
+  color: #8bc99b;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+/* MATI PAYMENT PAGE */
+
+.payment-page {
+  max-width: 1200px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 70px 5%;
+}
+
+.payment-heading {
+  margin-bottom: 45px;
+}
+
+.payment-heading h1 {
+  font-family: "Sora", sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 15px 0;
+}
+
+.payment-heading p {
+  color: #999;
+}
+
+.payment-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 45px;
+  align-items: start;
+}
+
+.payment-method-section h2,
+.payment-order-summary h2 {
+  margin-bottom: 25px;
+  font-size: 22px;
+}
+
+.payment-method-list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.payment-method {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 20px;
+  color: #fff;
+  background: #17171a;
+  border: 1px solid #353539;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.payment-method:hover,
+.payment-method.selected {
+  border-color: var(--primary);
+  background: #211914;
+}
+
+.payment-radio {
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.payment-method-info {
+  display: grid;
+  gap: 6px;
+}
+
+.payment-method-info small {
+  color: #999;
+}
+
+.payment-order-summary {
+  padding: 28px;
+  background: #17171a;
+  border: 1px solid #303036;
+}
+
+.payment-order-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid #303036;
+}
+
+.payment-order-item p,
+.payment-order-summary > p {
+  color: #999;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.payment-order-item > strong {
+  white-space: nowrap;
+}
+
+.payment-message {
+  color: #8bc99b;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.payment-back-link {
+  display: inline-block;
+  margin-top: 25px;
+  color: #aaa;
+  text-decoration: none;
+}
+
+.payment-back-link:hover {
+  color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .payment-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-page {
+    padding: 45px 5%;
+  }
+}
+
+/* MATI PAYMENT PAGE - LAYOUT FIX */
+
+.payment-page {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 70px 5%;
+}
+
+.payment-heading {
+  margin-bottom: 45px;
+}
+
+.payment-heading h1 {
+  font-family: "Sora", sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 15px 0;
+}
+
+.payment-heading p {
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.payment-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.8fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.payment-method-section h2,
+.payment-order-summary h2 {
+  font-size: 22px;
+  margin-bottom: 22px;
+}
+
+.payment-method-list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.payment-method {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 75px;
+  padding: 18px 20px;
+  color: var(--foreground);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.payment-method:hover,
+.payment-method.selected {
+  border-color: var(--primary);
+  background: #211914;
+}
+
+.payment-radio {
+  flex-shrink: 0;
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.payment-method-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.payment-method-info strong {
+  font-size: 15px;
+}
+
+.payment-method-info small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.payment-order-summary {
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.payment-order-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.payment-order-item p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.payment-order-item > strong {
+  white-space: nowrap;
+}
+
+.payment-order-summary .summary-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.payment-order-summary > p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
+.payment-page .checkout-button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.payment-message {
+  color: #8bc99b;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.payment-back-link {
+  display: inline-block;
+  margin-top: 25px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.payment-back-link:hover {
+  color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .payment-page {
+    padding: 45px 5%;
+  }
+
+  .payment-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .payment-order-summary {
+    padding: 20px;
+  }
+}
+
+/* PAYMENT DELIVERY DETAILS */
+
+.payment-delivery-details {
+  margin-bottom: 35px;
+}
+
+.payment-customer-card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+.payment-customer-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.payment-customer-card strong {
+  color: var(--foreground);
+}
+
+.payment-edit-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--primary);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.payment-edit-link:hover {
+  text-decoration: underline;
+}

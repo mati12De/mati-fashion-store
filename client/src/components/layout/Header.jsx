@@ -4,16 +4,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { products } from "@/data/products";
-import { useWishlist } from "@/components/wishlist/WishlistProvider";
 
-export default function Header({ cartCount }) {
+export default function Header({ cartCount = 0, wishlistCount = 0 }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(-1);
 
   const headerRef = useRef(null);
-
-  const { wishlistCount } = useWishlist();
 
   function closeSearch() {
     setSearchOpen(false);
@@ -84,7 +81,9 @@ export default function Header({ cartCount }) {
 
       const selectedProduct = searchResults[selectedIndex];
 
-      window.location.href = `/products/${selectedProduct.slug}`;
+      if (selectedProduct) {
+        window.location.href = `/products/${selectedProduct.slug}`;
+      }
     }
   }
 
@@ -106,17 +105,20 @@ export default function Header({ cartCount }) {
   return (
     <header className="site-header" ref={headerRef}>
       <div className="header-inner">
+        {/* MATI LOGO */}
         <Link href="/" className="logo">
           MATI<span>.</span>
         </Link>
 
+        {/* MAIN NAVIGATION */}
         <nav className="main-nav">
-          <a href="#categories">Categories</a>
-          <a href="#new-arrivals">New Arrivals</a>
-          <a href="#philosophy">Our Philosophy</a>
-          <a href="#fitting-room">Virtual Fitting</a>
+          <Link href="/#categories">Categories</Link>
+          <Link href="/#new-arrivals">New Arrivals</Link>
+          <Link href="/#philosophy">Our Philosophy</Link>
+          <Link href="/#fitting-room">Virtual Fitting</Link>
         </nav>
 
+        {/* HEADER ACTIONS */}
         <div className="header-actions">
           <button
             className="search-button"
@@ -134,21 +136,17 @@ export default function Header({ cartCount }) {
             {searchOpen ? "Close" : "Search"}
           </button>
 
-          <Link
-            href="/wishlist"
-            className="wishlist-header-link"
-            aria-label={`Wishlist, ${wishlistCount} saved items`}
-          >
-            <span aria-hidden="true">♡</span>
+          <Link href="/wishlist" className="wishlist-header-link">
             Wishlist ({wishlistCount})
           </Link>
 
           <Link href="/cart" className="bag-button">
-            Bag ({cartCount ?? 0})
+            Bag ({cartCount})
           </Link>
         </div>
       </div>
 
+      {/* SEARCH PANEL */}
       {searchOpen && (
         <div className="search-panel">
           <div className="search-input-wrapper">
